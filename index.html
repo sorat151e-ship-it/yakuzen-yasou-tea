@@ -290,23 +290,29 @@
     .diary-body{padding:18px 20px 20px}
   }
 
-  /* ---------- Diary as separate page ---------- */
+  /* ---------- Sub-pages (diag / yakuzen / diy / diary) ---------- */
+  body[data-page="home"] #diag,
+  body[data-page="home"] #yakuzen,
+  body[data-page="home"] #diy,
   body[data-page="home"] #diary{display:none}
-  body[data-page="diary"] .hero,
-  body[data-page="diary"] .ticker,
-  body[data-page="diary"] section:not(#diary),
-  body[data-page="diary"] footer,
-  body[data-page="diary"] .sticky-bar{display:none !important}
-  body[data-page="diary"] #diary{display:block;min-height:100vh;padding:28px 0 72px}
-  .diary-topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .diary-topnav .diary-page-label{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--green-deep)}
-  .diary-back-btn{flex:0 0 auto}
-  .diary-bottomnav{display:flex;justify-content:center;margin-top:34px}
-  .diary-bottomnav .btn{min-width:240px}
+  body:not([data-page="home"]) .hero,
+  body:not([data-page="home"]) .ticker,
+  body:not([data-page="home"]) footer,
+  body:not([data-page="home"]) .sticky-bar{display:none !important}
+  body[data-page="diag"] section:not(#diag),
+  body[data-page="yakuzen"] section:not(#yakuzen),
+  body[data-page="diy"] section:not(#diy),
+  body[data-page="diary"] section:not(#diary){display:none !important}
+  body:not([data-page="home"]) section.subpage{display:block;min-height:100vh;padding:28px 0 72px}
+  .page-topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .page-topnav .page-label{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--green-deep)}
+  .page-back-btn{flex:0 0 auto}
+  .page-bottomnav{display:flex;justify-content:center;margin-top:34px}
+  .page-bottomnav .btn{min-width:240px}
   @media (max-width:600px){
-    body[data-page="diary"] #diary{padding-top:18px}
-    .diary-topnav{margin-bottom:20px}
-    .diary-bottomnav .btn{width:100%}
+    body:not([data-page="home"]) section.subpage{padding-top:18px}
+    .page-topnav{margin-bottom:20px}
+    .page-bottomnav .btn{width:100%}
   }
 
   /* ---------- Yakuzen dictionary ---------- */
@@ -451,8 +457,12 @@
 </section>
 
 <!-- ================= DIAGNOSIS ================= -->
-<section class="diag" id="diag">
+<section class="diag subpage" id="diag">
   <div class="wrap">
+    <div class="page-topnav">
+      <button type="button" class="btn btn-ghost page-back-btn" style="min-height:44px;padding:8px 18px;font-size:14px">← トップページへ戻る</button>
+      <span class="page-label">体調からお茶を選ぶ</span>
+    </div>
     <span class="sec-tag">薬膳の考え方で選ぶ</span>
     <div class="sec-head"><h2 class="sec-title">体調と季節に合う、一杯を。</h2></div>
     <p class="sec-lead">気になる状態をタップしてください。薬膳の「体質と季節に合わせて素材を選ぶ」考え方をもとに、おすすめの薬膳茶・野草茶と、そのお茶に合った淹れ方（お湯の温度・蒸らし時間・茶葉の量）をご提案します。</p>
@@ -466,6 +476,9 @@
         <button type="button" class="cond-btn" data-cond="kisetsu" aria-pressed="false"><span class="ic">季</span>季節の変わり目が気になる<small>ゆらぎやすい時期に</small></button>
       </div>
       <div class="diag-result" id="diagResult" aria-live="polite"></div>
+    </div>
+    <div class="page-bottomnav">
+      <button type="button" class="btn btn-primary page-back-btn">トップページへ戻る</button>
     </div>
   </div>
 </section>
@@ -638,8 +651,12 @@
 </section>
 
 <!-- ================= DIY ================= -->
-<section class="diy" id="diy">
+<section class="diy subpage" id="diy">
   <div class="wrap">
+    <div class="page-topnav">
+      <button type="button" class="btn btn-ghost page-back-btn" style="min-height:44px;padding:8px 18px;font-size:14px">← トップページへ戻る</button>
+      <span class="page-label">薬草を自分で作ってみる</span>
+    </div>
     <span class="sec-tag">薬草を自分で作ってみる</span>
     <div class="sec-head"><h2 class="sec-title">干すだけで、薬膳茶の材料に。</h2></div>
     <p class="sec-lead">みかんの皮を干した「陳皮（ちんぴ）」のように、台所や庭先にある植物が、干すだけで薬膳茶や野草茶の材料になります。日本の漢方や民間療法、薬膳で親しまれてきた素材の中から、日常生活で気軽に作れる10種を集めました。作った素材は、そのまま一杯のお茶にも、ブレンドの材料にも使えます。まずは1つ、できそうなものからどうぞ。</p>
@@ -854,16 +871,19 @@
       <b>作るときの共通の注意：</b>材料は、食用であることが確実に判別できるものだけを使ってください。農薬・除草剤のかかった場所、排気ガスの多い道路脇での採取は避けましょう。体質に合わないと感じたら使用を中止し、妊娠中・授乳中・服薬中の方は医師・薬剤師にご相談ください。自家製の薬草は食品・お茶としての楽しみの範囲で、医薬品ではありません。<br />
       参考：<a href="https://yakuyomi.jp/knowledge_learning/chinese_medicine/01_068/" target="_blank" rel="noopener">薬＋読「捨てないで！ ミカンの皮も立派な薬『陳皮』」</a>（陳皮の作り方・使い方の参考にしました）
     </div>
+    <div class="page-bottomnav">
+      <button type="button" class="btn btn-primary page-back-btn">トップページへ戻る</button>
+    </div>
   </div>
 </section>
 
 
 <!-- ================= DIARY (separate page) ================= -->
-<section class="diary" id="diary" aria-label="薬膳茶・野草茶日記（別ページ）">
+<section class="diary subpage" id="diary" aria-label="薬膳茶・野草茶日記（別ページ）">
   <div class="wrap">
-    <div class="diary-topnav">
-      <button type="button" class="btn btn-ghost diary-back-btn" style="min-height:44px;padding:8px 18px;font-size:14px">← トップページへ戻る</button>
-      <span class="diary-page-label">薬膳茶・野草茶日記</span>
+    <div class="page-topnav">
+      <button type="button" class="btn btn-ghost page-back-btn" style="min-height:44px;padding:8px 18px;font-size:14px">← トップページへ戻る</button>
+      <span class="page-label">薬膳茶・野草茶日記</span>
     </div>
     <span class="sec-tag">薬膳茶・野草茶日記</span>
     <div class="sec-head"><h2 class="sec-title">作った記録を、ためていく。</h2></div>
@@ -883,15 +903,19 @@
     <div class="diy-ref">
       <b>記録を増やすには：</b>写真と一緒に「日付・お茶の種類・量（グラム）・ひとこと」をチャットで送ってください。送っていただいた内容が、そのまま新しい日記としてここに書き加えられ、公開ページにも反映されます。記録は新しいものから順に並びます。
     </div>
-    <div class="diary-bottomnav">
-      <button type="button" class="btn btn-primary diary-back-btn">トップページへ戻る</button>
+    <div class="page-bottomnav">
+      <button type="button" class="btn btn-primary page-back-btn">トップページへ戻る</button>
     </div>
   </div>
 </section>
 
 <!-- ================= YAKUZEN DICTIONARY ================= -->
-<section class="yakuzen" id="yakuzen">
+<section class="yakuzen subpage" id="yakuzen">
   <div class="wrap">
+    <div class="page-topnav">
+      <button type="button" class="btn btn-ghost page-back-btn" style="min-height:44px;padding:8px 18px;font-size:14px">← トップページへ戻る</button>
+      <span class="page-label">薬膳素材辞典</span>
+    </div>
     <span class="sec-tag">薬膳素材辞典 ｜ 生薬・食薬の一覧</span>
     <div class="sec-head"><h2 class="sec-title">薬膳に使われる素材、63種。</h2></div>
     <p class="sec-lead">薬膳教室「胡桃の庭」の「薬膳の効能一覧（漢方生薬・食薬）」に掲載されている生薬・食薬を、効能別の18分類・全63種でご紹介します。陳皮や生姜、菊花のようにお茶で楽しめるものから、料理やスープで取り入れるものまで。気になる分類をタップすると絞り込めます。当サイトで既に紹介している野草（ドクダミ＝十薬、ヨモギ＝艾葉、タンポポ＝蒲公英、桑の葉、枇杷葉など）も、この一覧の中に含まれています。</p>
@@ -1346,6 +1370,9 @@
       <b>この一覧について：</b>分類と素材名は、参考サイト「薬膳教室 胡桃の庭」の掲載内容に沿って整理しました。各素材の説明は、薬膳・中医学で古くから知られてきた働きを一般向けに言い換えたもので、病気の治療・予防効果を保証するものではありません。生薬として扱われる素材（桃仁・牡蛎・石決明・独活など）は自己判断で摂らず、専門家にご相談ください。妊娠中・授乳中・服薬中の方は、取り入れる前に医師・薬剤師へご相談ください。<br />
       参考：<a href="https://yakuzen-school.net/food-virtue-index/medicalfood" target="_blank" rel="noopener">薬膳教室 胡桃の庭「薬膳の効能一覧｜漢方生薬・食薬の効能一覧」</a>
     </div>
+    <div class="page-bottomnav">
+      <button type="button" class="btn btn-primary page-back-btn">トップページへ戻る</button>
+    </div>
   </div>
 </section>
 
@@ -1621,58 +1648,70 @@ document.querySelectorAll('[data-feature]').forEach(function(link){
 var teaClear = document.getElementById('teaFeatureClear');
 if(teaClear){ teaClear.addEventListener('click', function(){ teaNotice.hidden = true; resetTasteFilter(); showAllTeas(); }); }
 
-/* ---------- Diary as a separate page ---------- */
+/* ---------- Sub-page routing (diag / yakuzen / diy / diary) ---------- */
+var PAGE_IDS = { diag:1, yakuzen:1, diy:1, diary:1 };
+function currentPage(){ return document.body.getAttribute('data-page') || 'home'; }
 function setPage(page){
   document.body.setAttribute('data-page', page);
   window.scrollTo(0,0);
 }
-function goDiary(){
-  setPage('diary');
-  try{ history.pushState({page:'diary'}, '', '#diary'); }catch(err){}
+function goPage(name){
+  setPage(name);
+  try{ history.pushState({page:name}, '', '#' + name); }catch(err){}
 }
 function goHome(targetId){
-  setPage('home');
+  document.body.setAttribute('data-page', 'home');
   if(targetId){
     try{ history.pushState({page:'home'}, '', '#' + targetId); }catch(err){}
     setTimeout(function(){ scrollToId(targetId); }, 60);
   } else {
     try{ history.pushState({page:'home'}, '', location.pathname + location.search); }catch(err){}
-  }
-}
-// Diary links (hero CTA, footer nav, etc.) open the diary as its own page
-document.querySelectorAll('a[href="#diary"]').forEach(function(a){
-  a.addEventListener('click', function(e){
-    e.preventDefault();
-    goDiary();
-  });
-});
-// Back buttons on the diary page return to the top page
-document.querySelectorAll('.diary-back-btn').forEach(function(b){
-  b.addEventListener('click', function(){ goHome(null); });
-});
-// Any other in-page link tapped while on the diary page returns home first
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  if(a.getAttribute('href') === '#diary') return;
-  a.addEventListener('click', function(e){
-    if(document.body.getAttribute('data-page') !== 'diary') return;
-    var id = a.getAttribute('href').slice(1);
-    if(!id) return;
-    e.preventDefault();
-    goHome(id);
-  });
-});
-// Browser back / forward and direct #diary links
-window.addEventListener('popstate', function(){
-  setPage(location.hash === '#diary' ? 'diary' : 'home');
-});
-window.addEventListener('hashchange', function(){
-  if(location.hash === '#diary' && document.body.getAttribute('data-page') !== 'diary'){
-    document.body.setAttribute('data-page', 'diary');
     window.scrollTo(0,0);
   }
+}
+// Links to the four sub-pages open them as separate pages instead of scrolling.
+// Event delegation is used so links created later (e.g. diagnosis results) work too.
+document.addEventListener('click', function(e){
+  var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : null;
+  if(!a) return;
+  var id = a.getAttribute('href').slice(1);
+  if(!id) return;
+  if(PAGE_IDS[id]){
+    e.preventDefault();
+    if(currentPage() !== id) goPage(id);
+    return;
+  }
+  // From a sub-page, any other in-page link returns to the top page first
+  if(currentPage() !== 'home'){
+    e.preventDefault();
+    goHome(id);
+  }
 });
-if(location.hash === '#diary'){
-  document.body.setAttribute('data-page', 'diary');
+// Back buttons on each sub-page return to the top page
+document.querySelectorAll('.page-back-btn').forEach(function(b){
+  b.addEventListener('click', function(){ goHome(null); });
+});
+// Browser back / forward and direct links such as #diy or #yakuzen
+function pageFromHash(){
+  var h = location.hash.slice(1);
+  return PAGE_IDS[h] ? h : 'home';
+}
+function syncPageFromHash(){
+  var p = pageFromHash();
+  if(p === currentPage()) return;
+  if(p === 'home'){
+    document.body.setAttribute('data-page', 'home');
+    var h = location.hash.slice(1);
+    if(h && !PAGE_IDS[h]){ setTimeout(function(){ scrollToId(h); }, 60); }
+    else window.scrollTo(0,0);
+  } else {
+    setPage(p);
+  }
+}
+window.addEventListener('popstate', syncPageFromHash);
+window.addEventListener('hashchange', syncPageFromHash);
+if(PAGE_IDS[location.hash.slice(1)]){
+  document.body.setAttribute('data-page', location.hash.slice(1));
 }
 
 })();
